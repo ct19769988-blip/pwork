@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人專用儀表板</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'm-blue': {
+                            50: '#F0F4F8',
+                            100: '#D9E2EC',
+                            200: '#BCCCDC',
+                            300: '#9FB3C8',
+                            400: '#829AB1',
+                            500: '#627D98',
+                            600: '#486581',
+                            700: '#334E68',
+                            800: '#243B53',
+                            900: '#102A43',
+                            950: '#0B1B2B'
+                        },
+                        'm-yellow': {
+                            50: '#FFFDF0',
+                            100: '#FEF9C3',
+                            200: '#FDE047',
+                            300: '#EAB308',
+                            400: '#CA8A04',
+                            500: '#A16207',
+                            600: '#854D0E',
+                            700: '#713F12',
+                            800: '#542E0C',
+                            900: '#3A1F07'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #E2E8F0; /* 柔和淺色莫蘭迪灰藍底色 */
+            color: #0F172A;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        /* 深色漸層字塊/卡片 */
+        .dark-gradient-card {
+            background: linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+            border-radius: 1.25rem;
+            transition: all 0.25s ease-in-out;
+            color: #F8FAFC;
+        }
+        .dark-gradient-card:hover {
+            border-color: #475569;
+            box-shadow: 0 16px 32px -6px rgba(15, 23, 42, 0.35);
+        }
+        .dark-gradient-header {
+            background: linear-gradient(135deg, #0B1B2B 0%, #1E293B 100%);
+            border: 1px solid #334155;
+            box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.3);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6 lg:p-8 min-h-screen">
+
+    <div class="max-w-7xl mx-auto space-y-6">
+
+        <!-- HEADER ROW: Title & Date/Time with Dark Morandi Gradient Block -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 dark-gradient-header p-6 rounded-2xl">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-m-yellow-400 to-m-yellow-600 text-slate-950 flex items-center justify-center text-2xl shadow-lg shrink-0 font-bold">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-black text-slate-50 tracking-wide flex items-center gap-3">
+                        個人專用儀表板
+                        <span class="text-xs px-3 py-1 rounded-full bg-m-yellow-400 text-slate-950 font-extrabold tracking-normal">Morandi Navy & Gold</span>
+                    </h1>
+                    <p class="text-base font-bold text-m-blue-200 mt-1">Personal Interactive Dashboard</p>
+                </div>
+            </div>
+
+            <!-- 今天日期與時間 (深色漸層色塊區) -->
+            <div class="bg-slate-950/80 border border-slate-700 px-6 py-3.5 rounded-xl flex items-center gap-5 w-full md:w-auto justify-between md:justify-end shadow-inner">
+                <div class="text-right">
+                    <div id="clock-date" class="text-base md:text-lg font-bold text-m-yellow-300">2026年8月27日 星期四</div>
+                    <div id="clock-time" class="text-3xl md:text-4xl font-black text-white tracking-wider font-mono">12:41:20</div>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-m-blue-900 text-m-yellow-400 flex items-center justify-center shrink-0 border border-m-blue-700">
+                    <i class="fa-regular fa-clock text-2xl"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- ROW 1: 每週待辦事項 (60%) & 便利貼記事 (40%) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- 每週待辦事項 (7 cols on lg) -->
+            <section class="lg:col-span-7 dark-gradient-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-m-blue-900 border border-m-blue-700 flex items-center justify-center text-m-yellow-400 text-lg">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <h2 class="text-2xl font-black text-slate-100">每週待辦事項</h2>
+                        </div>
+                        
+                        <div class="flex items-center gap-2">
+                            <!-- 試算表連線狀態 -->
+                            <button onclick="openGasModal()" id="sheet-status-btn" class="text-sm px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-lg transition border border-slate-600 flex items-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-file-excel text-emerald-400 text-base"></i>
+                                <span id="sheet-status-text">串接試算表</span>
+                            </button>
+                            <button onclick="fetchTodosFromGoogleSheets()" class="text-sm p-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-lg transition border border-slate-600" title="從 Google 試算表同步資料">
+                                <i class="fa-solid fa-rotate text-base" id="sync-icon"></i>
+                            </button>
+                            <span id="todo-stats" class="text-sm px-3.5 py-1.5 bg-m-yellow-400 text-slate-950 rounded-full font-black shadow-md">已完成 0/0</span>
+                        </div>
+                    </div>
+
+                    <!-- 星期幾分頁選擇 -->
+                    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 text-sm font-bold border-b border-slate-700" id="day-tabs">
+                        <button onclick="switchDay('all')" class="day-tab px-4 py-2 rounded-lg bg-m-yellow-400 text-slate-950 font-black shadow-md transition">全部</button>
+                        <button onclick="switchDay('Mon')" class="day-tab px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">週一</button>
+                        <button onclick="switchDay('Tue')" class="day-tab px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">週二</button>
+                        <button onclick="switchDay('Wed')" class="day-tab px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">週三</button>
+                        <button onclick="switchDay('Thu')" class="day-tab px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">週四</button>
+                        <button onclick="switchDay('Fri')" class="day-tab px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">週五</button>
+                        <button onclick="switchDay('Sat')" class="day-tab px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">週六</button>
+                        <button onclick="switchDay('Sun')" class="day-tab px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 transition">週日</button>
+                    </div>
+
+                    <!-- 新增/修改待辦輸入框 (深色漸層區塊) -->
+                    <form id="todo-form" onsubmit="handleTodoSubmit(event)" class="space-y-3 mb-5 bg-slate-950/90 p-4 rounded-xl border border-slate-700 shadow-inner">
+                        <input type="hidden" id="editing-todo-id" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-m-yellow-300 mb-1">類別</label>
+                                <select id="todo-category-select" class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded-lg text-slate-100 font-bold focus:outline-none focus:border-m-yellow-400">
+                                    <option value="工作" selected>工作</option>
+                                    <option value="個人">個人</option>
+                                    <option value="學習">學習</option>
+                                    <option value="健康">健康</option>
+                                    <option value="其它">其它</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-bold text-m-yellow-300 mb-1">日期 (年月日)</label>
+                                <input type="date" id="todo-date-input" required class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded-lg text-slate-100 font-bold focus:outline-none focus:border-m-yellow-400">
+                            </div>
+                            <div class="sm:col-span-5">
+                                <label class="block text-xs font-bold text-m-yellow-300 mb-1">待辦事項內容</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="todo-input" placeholder="輸入內容..." required class="flex-1 min-w-0 px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded-lg text-slate-100 font-bold placeholder-slate-500 focus:outline-none focus:border-m-yellow-400">
+                                    <button type="submit" id="todo-submit-btn" class="px-4 py-2 bg-m-yellow-400 hover:bg-m-yellow-300 text-slate-950 font-black rounded-lg text-sm transition shadow-md flex items-center gap-1.5 shrink-0">
+                                        <i class="fa-solid fa-plus text-xs" id="todo-btn-icon"></i> <span id="todo-btn-text">新增</span>
+                                    </button>
+                                    <button type="button" id="cancel-edit-btn" onclick="cancelEditTodo()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-lg text-sm transition hidden">
+                                        取消
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- 待辦清單內容容器 -->
+                    <div id="todo-list" class="space-y-3 max-h-[280px] overflow-y-auto pr-1">
+                        <!-- JS 動態渲染待辦事項 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 便利貼記事 (5 cols on lg) -->
+            <section class="lg:col-span-5 dark-gradient-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-m-yellow-400 text-slate-950 flex items-center justify-center text-lg font-bold">
+                                <i class="fa-regular fa-note-sticky"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-black text-slate-100">便利貼記事</h2>
+                                <p class="text-xs font-bold text-slate-400">日期標註與隨手筆記</p>
+                            </div>
+                        </div>
+                        <button onclick="addStickyNote()" class="px-4 py-2 bg-m-yellow-400 hover:bg-m-yellow-300 text-slate-950 font-black rounded-lg text-sm transition flex items-center gap-1.5 shadow-md">
+                            <i class="fa-solid fa-plus text-xs"></i> 新增記事
+                        </button>
+                    </div>
+
+                    <!-- 便利貼卡片清單網格 -->
+                    <div id="sticky-notes-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[340px] overflow-y-auto pr-1">
+                        <!-- JS 動態渲染便利貼 -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ROW 2: 天氣預報 / 股市 / 匯率及換算器 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- 天氣預報 -->
+            <section class="dark-gradient-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-cloud-sun text-m-yellow-400 text-2xl"></i>
+                            <h2 class="text-2xl font-black text-slate-100">天氣預報</h2>
+                        </div>
+                        <!-- 地區選擇下拉選單 -->
+                        <select id="weather-city-select" onchange="updateWeather()" class="px-3 py-1.5 text-sm bg-slate-800 border border-slate-600 rounded-lg text-m-yellow-300 font-extrabold focus:outline-none focus:border-m-yellow-400">
+                            <option value="新北市" selected>新北市</option>
+                            <option value="臺北市">臺北市</option>
+                            <option value="桃園市">桃園市</option>
+                            <option value="臺中市">臺中市</option>
+                            <option value="臺南市">臺南市</option>
+                            <option value="高雄市">高雄市</option>
+                            <option value="基隆市">基隆市</option>
+                            <option value="新竹市">新竹市</option>
+                        </select>
+                    </div>
+
+                    <!-- 主要天氣卡片內容 (深色藍黃對比塊) -->
+                    <div class="bg-gradient-to-br from-m-blue-900 to-slate-950 p-5 rounded-xl border border-m-blue-700 mb-4 flex items-center justify-between shadow-md">
+                        <div>
+                            <div class="flex items-baseline gap-1">
+                                <span id="weather-temp" class="text-5xl font-black text-m-yellow-400">28</span>
+                                <span class="text-2xl font-extrabold text-slate-300">°C</span>
+                            </div>
+                            <div id="weather-desc" class="text-lg font-black text-slate-100 mt-1">多雲時晴</div>
+                            <div class="text-sm font-bold text-slate-300 mt-3 flex gap-4">
+                                <span><i class="fa-solid fa-droplet text-sky-400"></i> <span id="weather-humidity">68%</span></span>
+                                <span><i class="fa-solid fa-wind text-m-yellow-400"></i> <span id="weather-wind">微風</span></span>
+                            </div>
+                        </div>
+                        <div id="weather-icon" class="text-6xl text-m-yellow-400 pr-2">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+                    </div>
+
+                    <!-- 三日預報 (深色小卡) -->
+                    <div class="grid grid-cols-3 gap-3 text-center text-sm font-bold" id="weather-forecast">
+                        <!-- JS 動態渲染未來三天 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 股市行情 -->
+            <section class="dark-gradient-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-chart-line text-m-yellow-400 text-2xl"></i>
+                            <h2 class="text-2xl font-black text-slate-100">股市行情</h2>
+                        </div>
+                        <span class="flex items-center gap-1.5 text-xs font-black text-emerald-400 bg-emerald-950 px-3 py-1 rounded-full border border-emerald-700">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 模擬盤中
+                        </span>
+                    </div>
+
+                    <!-- 股市主要列表 -->
+                    <div class="space-y-3 mb-4" id="stock-list">
+                        <!-- JS 動態生成股票數據 -->
+                    </div>
+
+                    <!-- 股市走勢微型圖 -->
+                    <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                        <div class="flex justify-between text-xs font-bold text-slate-400 mb-1">
+                            <span>台股加權當日走勢</span>
+                            <span class="text-m-yellow-400 font-extrabold">即時趨勢圖</span>
+                        </div>
+                        <canvas id="stockCanvas" class="w-full h-12"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 匯率及換算器 -->
+            <section class="dark-gradient-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-coins text-m-yellow-400 text-2xl"></i>
+                            <h2 class="text-2xl font-black text-slate-100">匯率及換算器</h2>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-400">TWD 基準</span>
+                    </div>
+
+                    <!-- 即時換算深色卡片 -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mb-4 space-y-3 shadow-inner">
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="calc-amount" value="1000" oninput="convertCurrency()" class="w-full px-3 py-2 text-lg bg-slate-800 border border-slate-600 rounded-lg text-white font-black focus:outline-none focus:border-m-yellow-400">
+                            <select id="calc-from" onchange="convertCurrency()" class="px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded-lg text-m-yellow-300 font-extrabold shrink-0">
+                                <option value="TWD" selected>TWD (台幣)</option>
+                                <option value="USD">USD (美金)</option>
+                                <option value="JPY">JPY (日圓)</option>
+                                <option value="EUR">EUR (歐元)</option>
+                                <option value="CNY">CNY (人民幣)</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-400 px-1">
+                            <i class="fa-solid fa-arrow-down-long text-m-yellow-400 text-base"></i>
+                            <span>換算結果</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div id="calc-result" class="w-full px-3 py-2 text-lg bg-m-blue-900 border border-m-blue-700 rounded-lg text-m-yellow-300 font-black">4,580.00</div>
+                            <select id="calc-to" onchange="convertCurrency()" class="px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded-lg text-m-yellow-300 font-extrabold shrink-0">
+                                <option value="JPY" selected>JPY (日圓)</option>
+                                <option value="TWD">TWD (台幣)</option>
+                                <option value="USD">USD (美金)</option>
+                                <option value="EUR">EUR (歐元)</option>
+                                <option value="CNY">CNY (人民幣)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 常用對應匯率小表 -->
+                    <div class="grid grid-cols-2 gap-2.5 text-sm" id="currency-rates">
+                        <!-- JS 動態生成匯率清單 -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ROW 3: 特定網頁連結 -->
+        <section class="dark-gradient-card p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-bookmark text-m-yellow-400 text-2xl"></i>
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-100">特定網頁連結</h2>
+                        <p class="text-sm font-bold text-slate-400">快速開啟常用捷徑與工作平台</p>
+                    </div>
+                </div>
+                <button onclick="openBookmarkModal()" class="px-4 py-2 bg-m-yellow-400 hover:bg-m-yellow-300 text-slate-950 rounded-lg text-sm font-black transition shadow-md flex items-center gap-2 self-start sm:self-auto">
+                    <i class="fa-solid fa-plus text-xs"></i> 新增網頁連結
+                </button>
+            </div>
+
+            <!-- 網頁連結卡片網格 -->
+            <div id="bookmarks-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- JS 動態渲染書籤 -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Google Apps Script URL 設定彈出視窗 -->
+    <div id="gas-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-700 text-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-excel text-emerald-400 text-2xl"></i>
+                    <h3 class="text-2xl font-black text-slate-100">連結 Google 試算表</h3>
+                </div>
+                <button onclick="closeGasModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <p class="text-sm text-slate-300 font-bold mb-4 leading-relaxed">
+                請輸入 Google 試算表 Apps Script 的 <b class="text-m-yellow-300">網頁應用程式 URL</b>。
+            </p>
+
+            <form onsubmit="saveGasUrl(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-m-yellow-300 mb-1">Apps Script Web App URL</label>
+                    <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-600 rounded-lg text-slate-100 font-mono font-bold focus:outline-none focus:border-m-yellow-400">
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="clearGasUrl()" class="px-4 py-2 bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 rounded-lg text-sm font-bold transition">斷開連結</button>
+                    <button type="button" onclick="closeGasModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-sm font-bold transition">取消</button>
+                    <button type="submit" class="px-4 py-2 bg-m-yellow-400 hover:bg-m-yellow-300 text-slate-950 rounded-lg text-sm font-black transition shadow-md">儲存並同步</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 新增/修改連結的彈出式視窗 (Modal) -->
+    <div id="bookmark-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-700 text-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-black text-slate-100" id="modal-title">新增網頁連結</h3>
+                <button onclick="closeBookmarkModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveBookmark(event)" class="space-y-4">
+                <input type="hidden" id="bm-id">
+                <div>
+                    <label class="block text-xs font-extrabold text-m-yellow-300 mb-1">網站名稱</label>
+                    <input type="text" id="bm-title" placeholder="例如：Google" required class="w-full px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-600 rounded-lg text-slate-100 font-bold focus:outline-none focus:border-m-yellow-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-m-yellow-300 mb-1">網址 (URL)</label>
+                    <input type="url" id="bm-url" placeholder="https://www.google.com" required class="w-full px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-600 rounded-lg text-slate-100 font-bold focus:outline-none focus:border-m-yellow-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-m-yellow-300 mb-1">圖示 (FontAwesome 類別)</label>
+                    <input type="text" id="bm-icon" placeholder="fa-globe" class="w-full px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-600 rounded-lg text-slate-100 font-bold focus:outline-none focus:border-m-yellow-400">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeBookmarkModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-sm font-bold transition">取消</button>
+                    <button type="submit" class="px-4 py-2 bg-m-yellow-400 hover:bg-m-yellow-300 text-slate-950 rounded-lg text-sm font-black transition shadow-md">儲存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        var gasUrl = localStorage.getItem('morandi_gas_url') || 'https://script.google.com/macros/s/AKfycbyTtYiep_BZaJtMm6QspWpbQwdnFcIhFUkT2Jrk363utWQmdMYDl2GJPIdSmIls3nITkQ/exec';
+        
+        var todos = JSON.parse(localStorage.getItem('morandi_todos')) || [
+            { id: '1', category: '工作', date: '2026-08-24', day: 'Mon', text: '整理每週工作專案進度報告', completed: true },
+            { id: '2', category: '工作', date: '2026-08-26', day: 'Wed', text: '預約團隊週會與季度規劃', completed: false },
+            { id: '3', category: '個人', date: '2026-08-27', day: 'Thu', text: '檢視股市與投資組合損益', completed: false },
+            { id: '4', category: '健康', date: '2026-08-28', day: 'Fri', text: '預約定期健康檢查與運動', completed: false }
+        ];
+        var currentDayFilter = 'all';
+
+        // 便利貼資料狀態 - 包含日期與內容
+        var stickyNotes = JSON.parse(localStorage.getItem('morandi_sticky_notes')) || [
+            { id: 1, date: '2026-08-27', text: '重要提醒：下午2點固定專案討論會議。', color: 'bg-m-yellow-400 text-slate-950 border-m-yellow-500' },
+            { id: 2, date: '2026-08-28', text: '記得確認下週出差機票與飯店預訂。', color: 'bg-m-blue-900 text-slate-100 border-m-blue-700' }
+        ];
+
+        // 天氣預報資料對照表
+        var weatherDataMap = {
+            '新北市': { temp: '28', desc: '多雲時晴', humidity: '68%', wind: '微風 2 級', icon: 'fa-cloud-sun', forecast: [{ d: '週五', t: '29°' }, { d: '週六', t: '31°' }, { d: '週日', t: '27°' }] },
+            '臺北市': { temp: '29', desc: '晴時多雲', humidity: '65%', wind: '微風 1 級', icon: 'fa-sun', forecast: [{ d: '週五', t: '30°' }, { d: '週六', t: '32°' }, { d: '週日', t: '28°' }] },
+            '桃園市': { temp: '27', desc: '多雲', humidity: '72%', wind: '和風 3 級', icon: 'fa-cloud', forecast: [{ d: '週五', t: '28°' }, { d: '週六', t: '30°' }, { d: '週日', t: '26°' }] },
+            '臺中市': { temp: '30', desc: '晴朗', humidity: '60%', wind: '微風 1 級', icon: 'fa-sun', forecast: [{ d: '週五', t: '31°' }, { d: '週六', t: '32°' }, { d: '週日', t: '29°' }] },
+            '臺南市': { temp: '31', desc: '晴朗熱', humidity: '63%', wind: '微風 2 級', icon: 'fa-sun', forecast: [{ d: '週五', t: '32°' }, { d: '週六', t: '33°' }, { d: '週日', t: '30°' }] },
+            '高雄市': { temp: '31', desc: '多雲短暫雨', humidity: '75%', wind: '和風 3 級', icon: 'fa-cloud-sun-rain', forecast: [{ d: '週五', t: '31°' }, { d: '週六', t: '32°' }, { d: '週日', t: '29°' }] },
+            '基隆市': { temp: '26', desc: '陰短暫雨', humidity: '82%', wind: '疾風 4 級', icon: 'fa-cloud-rain', forecast: [{ d: '週五', t: '27°' }, { d: '週六', t: '28°' }, { d: '週日', t: '25°' }] },
+            '新竹市': { temp: '27', desc: '多雲時晴', humidity: '70%', wind: '強風 4 級', icon: 'fa-wind', forecast: [{ d: '週五', t: '28°' }, { d: '週六', t: '30°' }, { d: '週日', t: '26°' }] }
+        };
+
+        // 股市模擬數據
+        var stockData = [
+            { name: '台股加權指數', code: 'TAIEX', price: '22,450.80', change: '+185.30', pct: '+0.83%', isUp: true },
+            { name: '台積電', code: '2330', price: '965.00', change: '+12.00', pct: '+1.26%', isUp: true },
+            { name: '鴻海', code: '2317', price: '182.50', change: '-1.50', pct: '-0.82%', isUp: false },
+            { name: '聯發科', code: '2454', price: '1,220.00', change: '+15.00', pct: '+1.24%', isUp: true }
+        ];
+
+        // 匯率轉換基準 (1 TWD 可換之外幣)
+        var ratesVsTWD = {
+            TWD: 1,
+            USD: 0.0312,
+            JPY: 4.5800,
+            EUR: 0.0285,
+            CNY: 0.2230
+        };
+
+        // 特定網頁連結 (書籤)
+        var bookmarks = JSON.parse(localStorage.getItem('morandi_bookmarks')) || [
+            { id: 1, title: 'Google', url: 'https://www.google.com', icon: 'fa-brands fa-google' },
+            { id: 2, title: 'YouTube', url: 'https://www.youtube.com', icon: 'fa-brands fa-youtube' },
+            { id: 3, title: 'GitHub', url: 'https://github.com', icon: 'fa-brands fa-github' },
+            { id: 4, title: 'Gmail', url: 'https://mail.google.com', icon: 'fa-regular fa-envelope' },
+            { id: 5, title: 'ChatGPT', url: 'https://chat.openai.com', icon: 'fa-solid fa-robot' },
+            { id: 6, title: 'Google 試算表', url: 'https://sheets.google.com', icon: 'fa-solid fa-file-excel' }
+        ];
+
+        function updateSheetStatusUI() {
+            var btn = document.getElementById('sheet-status-btn');
+            var text = document.getElementById('sheet-status-text');
+            if (gasUrl) {
+                btn.className = "text-sm px-3.5 py-2 bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold rounded-lg transition flex items-center gap-2 shadow-sm";
+                text.innerText = "已連線試算表";
+            } else {
+                btn.className = "text-sm px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-lg transition border border-slate-600 flex items-center gap-2 shadow-sm";
+                text.innerText = "串接試算表";
+            }
+        }
+
+        function openGasModal() {
+            document.getElementById('gas-url-input').value = gasUrl;
+            document.getElementById('gas-modal').classList.remove('hidden');
+        }
+
+        function closeGasModal() {
+            document.getElementById('gas-modal').classList.add('hidden');
+        }
+
+        function saveGasUrl(e) {
+            e.preventDefault();
+            var inputVal = document.getElementById('gas-url-input').value.trim();
+            gasUrl = inputVal;
+            localStorage.setItem('morandi_gas_url', gasUrl);
+            updateSheetStatusUI();
+            closeGasModal();
+            if (gasUrl) {
+                fetchTodosFromGoogleSheets();
+            }
+        }
+
+        function clearGasUrl() {
+            gasUrl = '';
+            localStorage.removeItem('morandi_gas_url');
+            document.getElementById('gas-url-input').value = '';
+            updateSheetStatusUI();
+            closeGasModal();
+            renderTodos();
+        }
+
+        async function fetchTodosFromGoogleSheets() {
+            if (!gasUrl) {
+                openGasModal();
+                return;
+            }
+
+            var syncIcon = document.getElementById('sync-icon');
+            if (syncIcon) syncIcon.classList.add('fa-spin');
+
+            try {
+                var response = await fetch(gasUrl);
+                var result = await response.json();
+                if (result.status === 'success' && Array.isArray(result.data)) {
+                    todos = result.data.map(function(item) {
+                        return {
+                            id: String(item.id || Date.now() + Math.random()),
+                            category: item.category || '工作',
+                            date: item.date || new Date().toISOString().split('T')[0],
+                            day: getDayFromDateStr(item.date),
+                            text: item.text || '',
+                            completed: Boolean(item.completed)
+                        };
+                    });
+                    saveLocalTodos();
+                }
+            } catch (err) {
+                console.error("Fetch Google Sheets Error:", err);
+            } finally {
+                if (syncIcon) syncIcon.classList.remove('fa-spin');
+            }
+        }
+
+        async function postToGoogleSheets(payload) {
+            if (!gasUrl) return;
+            try {
+                await fetch(gasUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.error("Post Google Sheets Error:", err);
+            }
+        }
+
+        function saveLocalTodos() {
+            localStorage.setItem('morandi_todos', JSON.stringify(todos));
+            renderTodos();
+        }
+
+        function switchDay(day) {
+            currentDayFilter = day;
+            document.querySelectorAll('.day-tab').forEach(function(btn) {
+                btn.classList.remove('bg-m-yellow-400', 'text-slate-950', 'font-black', 'shadow-md');
+                btn.classList.add('text-slate-300');
+            });
+            event.target.classList.add('bg-m-yellow-400', 'text-slate-950', 'font-black', 'shadow-md');
+            event.target.classList.remove('text-slate-300');
+            renderTodos();
+        }
+
+        function getDayFromDateStr(dateStr) {
+            if (!dateStr) return 'Mon';
+            var dateObj = new Date(dateStr + 'T00:00:00');
+            var dayMap = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            return dayMap[dateObj.getDay()];
+        }
+
+        function handleTodoSubmit(e) {
+            e.preventDefault();
+            var editId = document.getElementById('editing-todo-id').value;
+            var input = document.getElementById('todo-input');
+            var categorySelect = document.getElementById('todo-category-select');
+            var dateInput = document.getElementById('todo-date-input');
+
+            var text = input.value.trim();
+            var category = categorySelect.value;
+            var date = dateInput.value;
+            if (!text || !date) return;
+
+            var day = getDayFromDateStr(date);
+
+            if (editId) {
+                var existingIndex = todos.findIndex(function(t) { return t.id === editId; });
+                if (existingIndex !== -1) {
+                    todos[existingIndex].category = category;
+                    todos[existingIndex].date = date;
+                    todos[existingIndex].day = day;
+                    todos[existingIndex].text = text;
+
+                    postToGoogleSheets({
+                        action: 'update',
+                        id: editId,
+                        category: category,
+                        date: date,
+                        text: text,
+                        completed: todos[existingIndex].completed
+                    });
+                }
+            } else {
+                var newId = String(Date.now());
+                var newTodo = {
+                    id: newId,
+                    category: category,
+                    date: date,
+                    day: day,
+                    text: text,
+                    completed: false
+                };
+                todos.push(newTodo);
+
+                postToGoogleSheets({
+                    action: 'add',
+                    id: newId,
+                    category: category,
+                    date: date,
+                    text: text,
+                    completed: false
+                });
+            }
+
+            cancelEditTodo();
+            saveLocalTodos();
+        }
+
+        function editTodo(id) {
+            var item = todos.find(function(t) { return t.id === id; });
+            if (!item) return;
+
+            document.getElementById('editing-todo-id').value = item.id;
+            document.getElementById('todo-category-select').value = item.category || '工作';
+            document.getElementById('todo-date-input').value = item.date || '';
+            document.getElementById('todo-input').value = item.text || '';
+
+            document.getElementById('todo-btn-text').innerText = '儲存';
+            document.getElementById('todo-btn-icon').className = 'fa-solid fa-check text-xs';
+            document.getElementById('todo-submit-btn').className = 'px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-lg text-sm transition shadow-md flex items-center gap-1 shrink-0';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        }
+
+        function cancelEditTodo() {
+            document.getElementById('editing-todo-id').value = '';
+            document.getElementById('todo-input').value = '';
+            document.getElementById('todo-btn-text').innerText = '新增';
+            document.getElementById('todo-btn-icon').className = 'fa-solid fa-plus text-xs';
+            document.getElementById('todo-submit-btn').className = 'px-4 py-2 bg-m-yellow-400 hover:bg-m-yellow-300 text-slate-950 font-black rounded-lg text-sm transition shadow-md flex items-center gap-1 shrink-0';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        }
+
+        function toggleTodo(id) {
+            todos = todos.map(function(t) {
+                if (t.id === id) {
+                    var newStatus = !t.completed;
+                    postToGoogleSheets({
+                        action: 'update',
+                        id: t.id,
+                        category: t.category,
+                        date: t.date,
+                        text: t.text,
+                        completed: newStatus
+                    });
+                    return { ...t, completed: newStatus };
+                }
+                return t;
+            });
+            saveLocalTodos();
+        }
+
+        function deleteTodo(id) {
+            var target = todos.find(function(t) { return t.id === id; });
+            if (target) {
+                postToGoogleSheets({
+                    action: 'delete',
+                    id: target.id,
+                    text: target.text
+                });
+            }
+            todos = todos.filter(function(t) { return t.id !== id; });
+            saveLocalTodos();
+        }
+
+        function renderTodos() {
+            var listContainer = document.getElementById('todo-list');
+            var filtered = currentDayFilter === 'all' ? todos : todos.filter(function(t) { return t.day === currentDayFilter; });
+
+            var completedCount = todos.filter(function(t) { return t.completed; }).length;
+            document.getElementById('todo-stats').innerText = `已完成 ${completedCount}/${todos.length}`;
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `<div class="text-center py-8 text-slate-500 font-bold text-sm">目前沒有任何待辦事項</div>`;
+                return;
+            }
+
+            var categoryStyles = {
+                '工作': 'bg-m-blue-900 text-m-yellow-300 border border-m-blue-700 font-black',
+                '個人': 'bg-m-yellow-400 text-slate-950 font-black',
+                '學習': 'bg-emerald-950 text-emerald-300 border border-emerald-800 font-black',
+                '健康': 'bg-rose-950 text-rose-300 border border-rose-800 font-black',
+                '其它': 'bg-slate-800 text-slate-300 border border-slate-600 font-black'
+            };
+
+            listContainer.innerHTML = filtered.map(function(item) {
+                var badgeStyle = categoryStyles[itemCategoryFix(item.category)] || categoryStyles['其它'];
+                // 嚴格確保日期顯示格式僅為 年/月/日 (YYYY/MM/DD)
+                var displayDate = '無日期';
+                if (item.date) {
+                    var cleanDate = item.date.split('T')[0];
+                    displayDate = cleanDate.replace(/-/g, '/');
+                }
+
+                return `
+                    <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition gap-3 shadow-md">
+                        <div class="flex items-center gap-3 flex-1 min-w-0">
+                            <input type="checkbox" ${item.completed ? 'checked' : ''} onchange="toggleTodo('${item.id}')" class="w-5 h-5 rounded text-m-yellow-400 focus:ring-0 accent-m-yellow-400 cursor-pointer shrink-0">
+                            <span class="text-xs px-2.5 py-1 rounded-md shrink-0 ${badgeStyle}">${itemCategoryFix(item.category)}</span>
+                            <!-- 日期僅出現「年月日」(YYYY/MM/DD) -->
+                            <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono font-black shrink-0 border border-slate-700 flex items-center gap-1.5">
+                                <i class="fa-regular fa-calendar-days text-m-yellow-400"></i>${displayDate}
+                            </span>
+                            <span class="text-base font-bold text-slate-100 truncate ${item.completed ? 'line-through text-slate-500' : ''}" title="${escapeHtml(item.text)}">${escapeHtml(item.text)}</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="editTodo('${item.id}')" class="text-slate-400 hover:text-m-yellow-400 transition p-1" title="修改內容">
+                                <i class="fa-regular fa-pen-to-square text-base"></i>
+                            </button>
+                            <button onclick="deleteTodo('${item.id}')" class="text-slate-400 hover:text-rose-400 transition p-1" title="刪除事項">
+                                <i class="fa-regular fa-trash-can text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function itemCategoryFix(cat) {
+            return cat || '工作';
+        }
+
+        function saveStickyNotes() {
+            localStorage.setItem('morandi_sticky_notes', JSON.stringify(stickyNotes));
+            renderStickyNotes();
+        }
+
+        function addStickyNote() {
+            var colors = [
+                'bg-m-yellow-400 text-slate-950 border-m-yellow-500',
+                'bg-m-blue-900 text-slate-100 border-m-blue-700',
+                'bg-slate-800 text-slate-100 border-slate-600'
+            ];
+            var randomColor = colors[Math.floor(Math.random() * colors.length)];
+            var todayStr = new Date().toISOString().split('T')[0];
+            stickyNotes.push({ id: Date.now(), date: todayStr, text: '', color: randomColor });
+            saveStickyNotes();
+        }
+
+        function updateStickyNoteDate(id, date) {
+            var note = stickyNotes.find(function(n) { return n.id === id; });
+            if (note) {
+                note.date = date;
+                localStorage.setItem('morandi_sticky_notes', JSON.stringify(stickyNotes));
+            }
+        }
+
+        function updateStickyNoteText(id, text) {
+            var note = stickyNotes.find(function(n) { return n.id === id; });
+            if (note) {
+                note.text = text;
+                localStorage.setItem('morandi_sticky_notes', JSON.stringify(stickyNotes));
+            }
+        }
+
+        function deleteStickyNote(id) {
+            stickyNotes = stickyNotes.filter(function(n) { return n.id !== id; });
+            saveStickyNotes();
+        }
+
+        function renderStickyNotes() {
+            var container = document.getElementById('sticky-notes-container');
+            if (!container) return;
+
+            if (!stickyNotes || !Array.isArray(stickyNotes)) {
+                stickyNotes = [
+                    { id: 1, date: '2026-08-27', text: '重要提醒：下午2點固定專案討論會議。', color: 'bg-m-yellow-400 text-slate-950 border-m-yellow-500' },
+                    { id: 2, date: '2026-08-28', text: '記得確認下週出差機票與飯店預訂。', color: 'bg-m-blue-900 text-slate-100 border-m-blue-700' }
+                ];
+            }
+
+            if (stickyNotes.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 font-bold text-sm">點擊右上角「新增記事」建立第一張便利貼</div>`;
+                return;
+            }
+
+            container.innerHTML = stickyNotes.map(function(note) {
+                var isYellow = note.color.includes('m-yellow');
+                var dateInputStyle = isYellow ? 'bg-m-yellow-300 text-slate-950 border-m-yellow-500' : 'bg-slate-950 text-slate-100 border-slate-700';
+                var textareaStyle = isYellow ? 'text-slate-950 placeholder-slate-800' : 'text-slate-100 placeholder-slate-400';
+
+                return `
+                    <div class="p-4 rounded-xl border-2 shadow-lg flex flex-col justify-between h-44 transition relative ${note.color}">
+                        <!-- 便利貼頂部：日期輸入 -->
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-1.5 flex-1 min-w-0">
+                                <i class="fa-regular fa-calendar-check text-xs opacity-80"></i>
+                                <input 
+                                    type="date" 
+                                    value="${note.date || ''}" 
+                                    onchange="updateStickyNoteDate(${note.id}, this.value)"
+                                    class="px-2 py-0.5 text-xs font-mono font-bold rounded border focus:outline-none ${dateInputStyle}"
+                                >
+                            </div>
+                            <button onclick="deleteStickyNote(${note.id})" class="opacity-70 hover:opacity-100 transition p-1" title="刪除便利貼">
+                                <i class="fa-regular fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- 便利貼內容輸入 -->
+                        <textarea 
+                            oninput="updateStickyNoteText(${note.id}, this.value)"
+                            placeholder="輸入記事內容..."
+                            class="w-full flex-1 bg-transparent resize-none text-sm font-bold leading-relaxed focus:outline-none ${textareaStyle}"
+                        >${escapeHtml(note.text || '')}</textarea>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateWeather() {
+            var city = document.getElementById('weather-city-select').value;
+            var data = weatherDataMap[city] || weatherDataMap['新北市'];
+
+            document.getElementById('weather-temp').innerText = data.temp;
+            document.getElementById('weather-desc').innerText = data.desc;
+            document.getElementById('weather-humidity').innerText = data.humidity;
+            document.getElementById('weather-wind').innerText = data.wind;
+            document.getElementById('weather-icon').innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
+
+            var fcContainer = document.getElementById('weather-forecast');
+            fcContainer.innerHTML = data.forecast.map(function(item) {
+                return `
+                    <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                        <div class="text-slate-400 font-bold text-xs">${item.d}</div>
+                        <div class="font-black text-m-yellow-400 mt-0.5 text-base">${item.t}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderStocks() {
+            var container = document.getElementById('stock-list');
+            container.innerHTML = stockData.map(function(s) {
+                var colorClass = s.isUp ? 'text-rose-400' : 'text-emerald-400';
+                var bgBadge = s.isUp ? 'bg-rose-950 text-rose-300 border border-rose-800' : 'bg-emerald-950 text-emerald-300 border border-emerald-800';
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition text-sm">
+                        <div>
+                            <div class="font-black text-slate-100 text-base">${s.name}</div>
+                            <div class="text-xs font-bold text-slate-400 font-mono">${s.code}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-black ${colorClass} text-base font-mono">${s.price}</div>
+                            <div class="text-xs font-extrabold px-2 py-0.5 rounded ${bgBadge} inline-block mt-0.5 font-mono">
+                                ${s.change} (${s.pct})
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function drawStockCanvas() {
+            var canvas = document.getElementById('stockCanvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight || 48;
+
+            var w = canvas.width;
+            var h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#FDE047';
+            ctx.lineWidth = 2.5;
+
+            var points = [0.8, 0.75, 0.7, 0.65, 0.7, 0.5, 0.55, 0.4, 0.45, 0.3, 0.2, 0.25, 0.15];
+            var step = w / (points.length - 1);
+
+            points.forEach(function(p, i) {
+                var x = i * step;
+                var y = p * h;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            ctx.lineTo(w, h);
+            ctx.lineTo(0, h);
+            ctx.closePath();
+            var grad = ctx.createLinearGradient(0, 0, 0, h);
+            grad.addColorStop(0, 'rgba(253, 224, 71, 0.25)');
+            grad.addColorStop(1, 'rgba(253, 224, 71, 0.0)');
+            ctx.fillStyle = grad;
+            ctx.fill();
+        }
+
+        function convertCurrency() {
+            var amount = parseFloat(document.getElementById('calc-amount').value) || 0;
+            var from = document.getElementById('calc-from').value;
+            var to = document.getElementById('calc-to').value;
+
+            var amountInTWD = amount / ratesVsTWD[from];
+            var result = amountInTWD * ratesVsTWD[to];
+
+            document.getElementById('calc-result').innerText = result.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function renderCurrencyRates() {
+            var container = document.getElementById('currency-rates');
+            var displayRates = [
+                { name: '美金 (USD)', rate: (1 / ratesVsTWD['USD']).toFixed(2) },
+                { name: '日圓 (JPY)', rate: (1 / ratesVsTWD['JPY']).toFixed(3) },
+                { name: '歐元 (EUR)', rate: (1 / ratesVsTWD['EUR']).toFixed(2) },
+                { name: '人民幣 (CNY)', rate: (1 / ratesVsTWD['CNY']).toFixed(2) }
+            ];
+
+            container.innerHTML = displayRates.map(function(r) {
+                return `
+                    <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center shadow-sm">
+                        <span class="text-slate-300 font-bold text-sm">${r.name}</span>
+                        <span class="font-black text-m-yellow-300 text-sm font-mono">$${r.rate}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openBookmarkModal(id) {
+            var modal = document.getElementById('bookmark-modal');
+            if (id) {
+                var bm = bookmarks.find(function(b) { return b.id === id; });
+                if (bm) {
+                    document.getElementById('modal-title').innerText = '修改網頁連結';
+                    document.getElementById('bm-id').value = bm.id;
+                    document.getElementById('bm-title').value = bm.title;
+                    document.getElementById('bm-url').value = bm.url;
+                    document.getElementById('bm-icon').value = bm.icon;
+                }
+            } else {
+                document.getElementById('modal-title').innerText = '新增網頁連結';
+                document.getElementById('bm-id').value = '';
+                document.getElementById('bm-title').value = '';
+                document.getElementById('bm-url').value = '';
+                document.getElementById('bm-icon').value = '';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeBookmarkModal() {
+            document.getElementById('bookmark-modal').classList.add('hidden');
+        }
+
+        function saveBookmark(e) {
+            e.preventDefault();
+            var id = document.getElementById('bm-id').value;
+            var title = document.getElementById('bm-title').value.trim();
+            var url = document.getElementById('bm-url').value.trim();
+            var icon = document.getElementById('bm-icon').value.trim();
+
+            if (!icon) icon = 'fa-solid fa-globe';
+            if (!icon.includes('fa-')) icon = `fa-solid fa-${icon}`;
+
+            if (id) {
+                var bm = bookmarks.find(function(b) { return b.id === parseInt(id); });
+                if (bm) {
+                    bm.title = title;
+                    bm.url = url;
+                    bm.icon = icon;
+                }
+            } else {
+                bookmarks.push({ id: Date.now(), title: title, url: url, icon: icon });
+            }
+
+            localStorage.setItem('morandi_bookmarks', JSON.stringify(bookmarks));
+            renderBookmarks();
+            closeBookmarkModal();
+        }
+
+        function deleteBookmark(id, event) {
+            event.stopPropagation();
+            bookmarks = bookmarks.filter(function(b) { return b.id !== id; });
+            localStorage.setItem('morandi_bookmarks', JSON.stringify(bookmarks));
+            renderBookmarks();
+        }
+
+        function renderBookmarks() {
+            var grid = document.getElementById('bookmarks-grid');
+            if (bookmarks.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-6 text-slate-500 font-bold text-sm">尚無自訂網頁連結，點擊右上角新增</div>`;
+                return;
+            }
+
+            grid.innerHTML = bookmarks.map(function(bm) {
+                return `
+                    <div onclick="window.open('${bm.url}', '_blank')" class="p-3.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-xl transition cursor-pointer group flex items-center justify-between relative shadow-md">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <div class="w-10 h-10 rounded-lg bg-m-blue-900 border border-m-blue-700 flex items-center justify-center text-m-yellow-400 text-lg shrink-0 group-hover:scale-105 transition">
+                                <i class="${bm.icon}"></i>
+                            </div>
+                            <span class="text-sm font-black text-slate-100 truncate">${escapeHtml(bm.title)}</span>
+                        </div>
+                        <div class="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition pl-1">
+                            <button onclick="event.stopPropagation(); openBookmarkModal(${bm.id})" class="text-slate-400 hover:text-m-yellow-400 text-xs p-1">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button onclick="deleteBookmark(${bm.id}, event)" class="text-slate-400 hover:text-rose-400 text-xs p-1">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function updateClock() {
+            var dateEl = document.getElementById('clock-date');
+            var timeEl = document.getElementById('clock-time');
+            if (!dateEl || !timeEl) return;
+
+            var now = new Date();
+            var days = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            var year = now.getFullYear();
+            var month = now.getMonth() + 1;
+            var date = now.getDate();
+            var dayName = days[now.getDay()];
+
+            var hours = String(now.getHours()).padStart(2, '0');
+            var minutes = String(now.getMinutes()).padStart(2, '0');
+            var seconds = String(now.getSeconds()).padStart(2, '0');
+
+            dateEl.innerText = `${year}年${month}月${date}日 ${dayName}`;
+            timeEl.innerText = `${hours}:${minutes}:${seconds}`;
+        }
+
+        window.onload = function() {
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            var todayStr = new Date().toISOString().split('T')[0];
+            var dateInput = document.getElementById('todo-date-input');
+            if (dateInput) dateInput.value = todayStr;
+
+            updateSheetStatusUI();
+
+            if (gasUrl) {
+                fetchTodosFromGoogleSheets();
+            } else {
+                renderTodos();
+            }
+
+            renderStickyNotes();
+            updateWeather();
+            renderStocks();
+            drawStockCanvas();
+            renderCurrencyRates();
+            convertCurrency();
+            renderBookmarks();
+
+            window.addEventListener('resize', drawStockCanvas);
+        };
+    </script>
+</body>
+</html>
